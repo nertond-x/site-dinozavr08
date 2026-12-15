@@ -1,0 +1,239 @@
+/* ============================================================
+   БЕГУЩИЙ ДИНОЗАВР — style.css
+   Стили интерфейса, HUD, оверлеев и таблицы лидеров
+   ============================================================ */
+
+/* ---------- СБРОС ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- БАЗА ---------- */
+body {
+  background: #f7f7f7;
+  font-family: 'Courier New', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+  touch-action: manipulation;
+}
+
+/* ---------- КОНТЕЙНЕР ИГРЫ ---------- */
+.game-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 900px;
+  padding: 10px;
+}
+
+/* ---------- CANVAS ---------- */
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #f7f7f7;
+  border-bottom: 2px solid #535353;
+  cursor: pointer;
+}
+
+/* ============================================================
+   HUD (счёт, рекорд, кнопки)
+   ============================================================ */
+.hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 4px;
+  font-size: 18px;
+  color: #535353;
+  font-weight: bold;
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+.hud .right {
+  text-align: right;
+}
+
+.hud span {
+  color: #9a9a9a;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+/* ---------- КНОПКИ ---------- */
+.controls {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: #fff;
+  border: 2px solid #535353;
+  color: #535353;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all .15s;
+}
+
+button:hover {
+  background: #535353;
+  color: #fff;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================
+   ОВЕРЛЕИ (старт, game over, лидеры)
+   ============================================================ */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: rgba(247, 247, 247, 0.92);
+  text-align: center;
+  padding: 20px;
+  gap: 14px;
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay h1 {
+  font-size: 28px;
+  color: #535353;
+  letter-spacing: 3px;
+}
+
+.overlay h2 {
+  font-size: 22px;
+  color: #535353;
+  letter-spacing: 2px;
+}
+
+.overlay p {
+  font-size: 14px;
+  color: #777;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+/* ---------- ПОЛЕ ВВОДА ИМЕНИ ---------- */
+.overlay input {
+  padding: 8px 12px;
+  border: 2px solid #535353;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+  text-align: center;
+  outline: none;
+  background: #fff;
+  color: #535353;
+  width: 200px;
+}
+
+/* ---------- БОЛЬШОЙ СЧЁТ ---------- */
+.overlay .score-big {
+  font-size: 40px;
+  color: #535353;
+  font-weight: bold;
+}
+
+/* ---------- НОВЫЙ РЕКОРД ---------- */
+.overlay .new-record {
+  color: #e74c3c;
+  font-size: 16px;
+  font-weight: bold;
+  animation: pulse 0.8s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.4; }
+}
+
+/* ============================================================
+   ТАБЛИЦА ЛИДЕРОВ
+   ============================================================ */
+.leaderboard {
+  width: 100%;
+  max-width: 360px;
+  background: #fff;
+  border: 2px solid #535353;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.leaderboard h3 {
+  font-size: 15px;
+  color: #535353;
+  margin-bottom: 8px;
+  letter-spacing: 2px;
+}
+
+.leaderboard ol {
+  list-style: none;
+}
+
+.leaderboard li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #535353;
+  padding: 4px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.leaderboard li:last-child {
+  border-bottom: none;
+}
+
+.leaderboard .rank {
+  color: #9a9a9a;
+  width: 24px;
+}
+
+.leaderboard .name {
+  flex: 1;
+  text-align: left;
+  padding-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leaderboard .score {
+  font-weight: bold;
+}
+
+.empty-lb {
+  font-size: 13px;
+  color: #aaa;
+}
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width: 600px) {
+  .hud { font-size: 14px; }
+  .overlay h1 { font-size: 22px; }
+  .overlay .score-big { font-size: 30px; }
+  button { padding: 5px 10px; font-size: 12px; }
+  .leaderboard { max-width: 300px; }
+}
